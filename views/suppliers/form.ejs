@@ -1,0 +1,7 @@
+<h2><%= supplier._id ? 'Cập nhật' : 'Thêm' %> nhà cung cấp</h2>
+<form method="POST">
+  <input type="text" name="name" placeholder="Tên" value="<%= supplier.name || '' %>" required />
+  <input type="text" name="address" placeholder="Địa chỉ" value="<%= supplier.address || '' %>" />
+  <input type="text" name="phone" placeholder="Số điện thoại" value="<%= supplier.phone || '' %>" />
+  <button type="submit">Lưu</button>
+</form>

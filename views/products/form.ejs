@@ -1,0 +1,15 @@
+<h2><%= product._id ? 'Cập nhật' : 'Thêm mới' %> sản phẩm</h2>
+<form method="POST">
+  <input type="text" name="name" placeholder="Tên sản phẩm" value="<%= product.name || '' %>" required />
+  <input type="number" name="price" placeholder="Giá" value="<%= product.price || '' %>" required />
+  <input type="number" name="quantity" placeholder="Số lượng" value="<%= product.quantity || '' %>" required />
+
+  <label>Nhà cung cấp:</label>
+  <select name="supplierId" required>
+    <% suppliers.forEach(s => { %>
+      <option value="<%= s._id %>" <%= product.supplierId == s._id ? 'selected' : '' %>><%= s.name %></option>
+    <% }) %>
+  </select>
+
+  <button type="submit">Lưu</button>
+</form>

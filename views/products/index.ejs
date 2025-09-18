@@ -1,0 +1,32 @@
+<form method="GET" action="/products">
+  <input type="text" name="search" placeholder="Tìm theo tên" value="<%= search || '' %>"/>
+  <select name="supplier">
+    <option value="">-- Tất cả nhà cung cấp --</option>
+    <% suppliers.forEach(s => { %>
+      <option value="<%= s._id %>" <%= selectedSupplier == s._id ? 'selected' : '' %>><%= s.name %></option>
+    <% }) %>
+  </select>
+  <button type="submit">Lọc</button>
+</form>
+
+<table>
+  <thead>
+    <tr>
+      <th>Tên</th><th>Giá</th><th>Số lượng</th><th>Nhà cung cấp</th><th>Hành động</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% products.forEach(p => { %>
+      <tr>
+        <td><%= p.name %></td>
+        <td><%= p.price %></td>
+        <td><%= p.quantity %></td>
+        <td><%= p.supplierId?.name || 'N/A' %></td>
+        <td>
+          <a href="/products/edit/<%= p._id %>">Sửa</a> |
+          <a href="/products/delete/<%= p._id %>">Xoá</a>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>

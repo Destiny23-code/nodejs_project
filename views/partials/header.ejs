@@ -1,0 +1,14 @@
+<header>
+  <h1>Quản lý sản phẩm & nhà cung cấp</h1>
+  <nav>
+    <a href="/">Trang chủ</a>
+    <% if (user) { %>
+      <a href="/products">Sản phẩm</a>
+      <a href="/suppliers">Nhà cung cấp</a>
+      <a href="/auth/logout">Thoát</a>
+    <% } else { %>
+      <a href="/auth/login">Đăng nhập</a>
+      <a href="/auth/register">Đăng ký</a>
+    <% } %>
+  </nav>
+</header>

@@ -1,0 +1,6 @@
+<% if (user) { %>
+  <h2>Xin chào, <%= user.username %>!</h2>
+  <p>Email: <%= user.email %> | SĐT: <%= user.phone %></p>
+<% } else { %>
+  <p>Vui lòng <a href="/auth/login">đăng nhập</a> để sử dụng hệ thống.</p>
+<% } %>

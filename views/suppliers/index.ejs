@@ -1,0 +1,22 @@
+<a href="/suppliers/new">+ Thêm nhà cung cấp</a>
+
+<table>
+  <thead>
+    <tr>
+      <th>Tên</th><th>Địa chỉ</th><th>SĐT</th><th>Hành động</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% suppliers.forEach(s => { %>
+      <tr>
+        <td><%= s.name %></td>
+        <td><%= s.address %></td>
+        <td><%= s.phone %></td>
+        <td>
+          <a href="/suppliers/edit/<%= s._id %>">Sửa</a> |
+          <a href="/suppliers/delete/<%= s._id %>">Xoá</a>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
